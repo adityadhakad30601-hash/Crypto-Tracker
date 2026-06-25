@@ -1,11 +1,36 @@
-import React from 'react'
+import React, { useContext } from 'react'
 import logo from '../assets/logo.png'
 import './Navbar.css'
+import { CoinContext } from '../Context/CoinContext'
 
 const Navbar = () => {
+
+  const {setCurrency} =useContext(CoinContext)
+
+  const currencyHandler = (event)=>{
+    switch (event.target.value){
+       case"usd" : {
+        setCurrency({name:"usd",Symbol:"$"});
+        break;
+       }
+        case"eur" : {
+        setCurrency({name:"eur",Symbol:"€"});
+        break;
+       }
+        case"inr" : {
+        setCurrency({name:"inr",Symbol:"₹"});
+        break;
+       }
+        default : {
+        setCurrency({name:"usd",Symbol:"$"});
+        break;
+       }
+    }
+  }
+
   return (
     <div className='navbar'>
-      <img src={logo} alt="loading..." className='h-7 w-80 p-0 logo'/>
+      <img src={logo} alt="loading..." />
       <ul>
         <li>Home</li>
         <li>Features</li>
@@ -13,7 +38,7 @@ const Navbar = () => {
         <li>Blog</li>
       </ul>
       <div className='nav-right'>
-        <select name="" id="">
+        <select onChange={currencyHandler} >
             <option value="usd">USD</option>
             <option value="eur">EUR</option>
             <option value="inr">INR</option>
